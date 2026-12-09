@@ -33,6 +33,7 @@ attacker IP, domains). Use it to check that the right alerts fired, or to score 
 | `make logs` / `make ps` | follow the generator's log / container status |
 | `make list` | every source, scenario and dataset |
 | `make sample SOURCE=fortigate N=5` | print sample events of one source |
+| `make samples` | regenerate the example logs in `./samples` |
 | `make scenario NAME=… [FAST=1]` | run one scenario now |
 | `make identity` / `make new-identity` | show / change the fictitious company |
 | `make validate` / `make test` | render every template and dry-run every scenario / run the test suite |

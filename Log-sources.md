@@ -24,6 +24,12 @@ roughly 39 lines/s: 32 on-premises (about 10 of them auditd records, since one a
 several records) and 7 cloud. Cloud workloads run around the clock; humans appear in
 cloud logs during office hours, from the office NAT or from their own (stable) home IP.
 
+## Examples
+
+The [`samples/`](https://github.com/R4z1xx/log-generator/tree/main/samples) folder of the repository holds
+example logs for every source (file and syslog forms, readable JSON for the cloud sources, Suricata
+alerts), regenerated with `make samples`.
+
 ## Fidelity
 
 Every source is checked against real logs produced by a real instance of the product before it is
