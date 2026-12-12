@@ -7,7 +7,6 @@ exactly as it would in production.
 | fortigate | **Fortinet FortiGate Firewall Logs** | TCP (or UDP) | listen `0.0.0.0:5514`, *or* the log-file input on `<repo>/output/logs/fortigate/*.log` |
 | linux_auth | **System** | Collect logs from System instances → auth | paths: `<repo>/output/logs/linux/auth.log*` (disable the syslog dataset if you don't need it) |
 | linux_auditd | **Auditd Logs** | log file | paths: `<repo>/output/logs/linux/audit.log*` (the raw `audit.log` format with the ENRICHED `\x1d` separator, which the integration's pipeline handles) |
-| squid | **Squid Logs** | TCP/UDP or log file | `:5516` or `<repo>/output/logs/squid/access.log*` |
 | nginx | **Nginx** | access logs | paths: `<repo>/output/logs/nginx/access.log*` (turn off metrics and error logs) |
 | Suricata | **Suricata** | eve logs | paths: `<repo>/output/suricata/eve.json` |
 | windows_* | **Custom Logs (Filestream)** or **Custom TCP Logs** | see below | |

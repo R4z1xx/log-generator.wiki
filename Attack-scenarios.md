@@ -1,17 +1,17 @@
 Within one run, every step shares the same entities. The victim's IP, the user and the C2 domain are
-identical in the firewall, proxy, Sysmon and IDS logs, so correlation and pivots work.
+identical in the firewall, Sysmon and IDS logs, so correlation and pivots work.
 
 | Scenario | Sources involved | ATT&CK |
 |---|---|---|
 | `ssh_bruteforce_success` | IDS scan, FortiGate deny/DNAT/IPS, auth.log + auditd failures, then success, sudo root shell, useradd, sudo group, sudoers.d drop-in (same session, tty and uids in both logs) | T1046, T1110.001, T1078, T1548.003, T1136.001, T1098 |
-| `phishing_macro_c2` | Squid, FortiGate, Sysmon 1/3/11/13/22, 4688, 4104, IDS (PowerShell UA, .top DNS), 60 s beaconing | T1566, T1059.001, T1547.001, T1071.001 |
+| `phishing_macro_c2` | FortiGate, Sysmon 1/3/11/13/22, 4688, 4104, IDS (PowerShell UA, .top DNS), 60 s beaconing | T1566, T1059.001, T1547.001, T1071.001 |
 | `password_spray_ntlm` | 4625 + 4776 for 25 users, 4740 lockouts, one success | T1110.003 |
 | `web_sqli_scan` | Nginx sqlmap requests, FortiGate IPS, Suricata `ET SCAN Sqlmap` | T1190 |
 | `external_port_scan` | FortiGate implicit deny flood, IDS SYN scan | T1046 |
 | `vpn_impossible_travel` | FortiGate SSL-VPN from France, then failures and success from another country | T1078, T1133 |
 | `lateral_movement_psexec` | 4648, FortiGate SMB, 4624 NTLM, 7045 PSEXESVC, Sysmon 1 | T1021.002, T1569.002 |
 | `rogue_domain_admin` | 4720/4722, 4728 Domain Admins, 4624, 1102 log cleared | T1136.002, T1098, T1070.001 |
-| `malware_download_blocked` | FortiGate DNS/AV/web filter, Squid allow then deny | T1189 |
+| `malware_download_blocked` | FortiGate DNS, antivirus and web filter | T1189 |
 | `dynamic_dns_beacon` | Sysmon 22 + FortiGate DNS every 30 s, Suricata `ET DYN_DNS` | T1071.004, T1568 |
 | `schtasks_persistence` | 4688, 4698 + **replayed** Sysmon recording | T1053.005 |
 | `lsass_dump_procdump` | RDP 4624 type 10, FortiGate RDP + **replayed** procdump 4688, Sysmon 10 | T1003.001 |

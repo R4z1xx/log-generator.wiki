@@ -5,7 +5,6 @@ Install the matching add-ons so sourcetypes are parsed and CIM-mapped:
 |---|---|---|
 | FortiGate | Fortinet FortiGate Add-On for Splunk | Fortinet |
 | Linux auth.log, audit.log | Splunk Add-on for Unix and Linux | Splunk |
-| Squid | Splunk Add-on for Squid Proxy (archived: download it and install it manually) | Splunk |
 | NGINX | Splunk Add-on for NGINX | Splunk |
 | Windows event logs | Splunk Add-on for Microsoft Windows | Splunk |
 | Sysmon | Splunk Add-on for Sysmon | Splunk |
@@ -35,10 +34,6 @@ index = lab
 
 [monitor:///opt/log-generator/output/logs/linux/audit.log]
 sourcetype = linux:audit
-index = lab
-
-[monitor:///opt/log-generator/output/logs/squid/access.log]
-sourcetype = squid:access
 index = lab
 
 [monitor:///opt/log-generator/output/logs/nginx/access.log]
@@ -104,7 +99,7 @@ ESCU detections built on `XmlWinEventLog` work unchanged.
 
 ## Syslog instead of files
 
-[SC4S](https://splunk.github.io/splunk-connect-for-syslog/) identifies FortiGate, Squid and Linux by
+[SC4S](https://splunk.github.io/splunk-connect-for-syslog/) identifies FortiGate and Linux by
 content on its default port. Set `SYSLOG_HOST` to SC4S, point every `SYSLOG_PORT_*` to 514, and
 keep Windows on files (or a dedicated TCP input with `sourcetype=XmlWinEventLog`, since SC4S does not
 handle raw Windows XML).

@@ -3,7 +3,6 @@
 | `fortigate` | FortiOS 7.x key=value (`<PRI>date=… time=… devname=…`) | traffic fwd/internal/inbound-deny, DNS filter, web filter, SSL-VPN, admin login | `fortigate/fortigate.log` | 5514 |
 | `linux_auth` | `/var/log/auth.log` (sshd, sudo, CRON, useradd; Ubuntu 24.04 RFC 3339 timestamps, `file_format: line` for the old `Mmm dd` style) | admin SSH, sudo, cron, Internet SSH noise on the bastion | `linux/auth.log` | 5515 |
 | `linux_auditd` | `/var/log/audit/audit.log` (auditd 3.1 ENRICHED with `name_format = hostname`, so lines start with `node=<host>`; Ubuntu 24.04; execve rule for auid>=1000, sudoers/sshd_config watches, PAM/sshd/sudo/cron/systemd/shadow user records; syslog = audisp-syslog, `local6`, ident `audispd`) | admin SSH sessions with commands and sudo, cron sessions, systemd timer units, Internet SSH failures on the bastion | `linux/audit.log` | 5524 |
-| `squid` | Squid native access.log | user browsing (CONNECT/GET) | `squid/access.log` | 5516 |
 | `nginx` | combined access log | public website visitors and bots | `nginx/access.log` | 5517 |
 | `windows_security` | Event XML, one per line | 4624/4672, 4634, 4768, 4769, 4776, 4688, 4625, 4648 | `windows/security.xml.log` | 5518 |
 | `windows_sysmon` | Event XML | Sysmon 1, 3, 11, 22 | `windows/sysmon.xml.log` | 5518 |
@@ -20,7 +19,7 @@
 The formats were modelled on the sample logs that `elastic/integrations` uses for its parser tests.
 The unit tests check every template against those shapes. Baseline rates follow an office-hours curve
 (`LOGGEN_DIURNAL=false` for a flat rate) and scale with `LOGGEN_RATE`. At the defaults, peak traffic is
-roughly 39 lines/s: 32 on-premises (about 10 of them auditd records, since one audited event is
+roughly 36 lines/s: 29 on-premises (about 10 of them auditd records, since one audited event is
 several records) and 7 cloud. Cloud workloads run around the clock; humans appear in
 cloud logs during office hours, from the office NAT or from their own (stable) home IP.
 

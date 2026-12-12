@@ -17,7 +17,6 @@ Per-SIEM guides:
 |---|---|---|
 | 5514 | `fortigate` | FortiOS key=value |
 | 5515 | `linux_auth` | RFC 3164, auth.log lines |
-| 5516 | `squid` | access.log |
 | 5517 | `nginx` | combined access log |
 | 5518 | `windows_*` | raw Event XML per line (`SYSLOG_WINDOWS_FORMAT=rfc5424` to add a header) |
 | 5519 | `aws_cloudtrail` | RFC 5424 + JSON record |

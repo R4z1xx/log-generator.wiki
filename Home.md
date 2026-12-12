@@ -1,5 +1,5 @@
 **loggen** simulates the IT estate of a fictitious company (Active Directory, Windows and Linux
-servers, a FortiGate, a proxy, a public website, AWS, GCP, Azure / Entra ID and Microsoft 365) and
+servers, a FortiGate, a public website, AWS, GCP, Azure / Entra ID and Microsoft 365) and
 writes the logs that estate would produce, in each product's native format. Benign activity runs all
 day; on top of it, attack scenarios play out across several log sources with the same victim,
 attacker and user, the way a real incident does.

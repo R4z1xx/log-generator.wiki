@@ -2,7 +2,7 @@ Sekoia receives logs through **intakes** (one per technology, each with an intak
 through the **Sekoia forwarder** (a container that listens on one syslog port per intake and forwards
 over TLS).
 
-1. Create one intake per technology in Sekoia: Fortinet FortiGate, Linux (auth/syslog), Linux auditd, Squid, NGINX,
+1. Create one intake per technology in Sekoia: Fortinet FortiGate, Linux (auth/syslog), Linux auditd, NGINX,
    Windows (choose the NXLog-based Windows intake) and Suricata. For the cloud sources: AWS CloudTrail,
    Google Cloud Audit Logs, Azure Activity Logs, Microsoft Entra ID (sign-in and audit logs) and Office 365.
 2. Configure the forwarder with one port per intake key, matching the ports in `.env`
