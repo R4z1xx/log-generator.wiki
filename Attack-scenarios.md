@@ -9,8 +9,11 @@ identical in the firewall, Sysmon and IDS logs, so correlation and pivots work.
 | `web_sqli_scan` | Nginx sqlmap requests, FortiGate IPS, Suricata `ET SCAN Sqlmap` | T1190 |
 | `external_port_scan` | FortiGate implicit deny flood, IDS SYN scan | T1046 |
 | `vpn_impossible_travel` | FortiGate SSL-VPN from France, then failures and success from another country | T1078, T1133 |
-| `lateral_movement_psexec` | 4648, FortiGate SMB, 4624 NTLM, 7045 PSEXESVC, Sysmon 1 | T1021.002, T1569.002 |
+| `lateral_movement_psexec` | 4648, FortiGate SMB, 4624 NTLM, 5140/5145 ADMIN$ `PSEXESVC.exe` and IPC$ `svcctl`, 7045 PSEXESVC, Sysmon 1 | T1021.002, T1569.002 |
 | `rogue_domain_admin` | 4720/4722, 4728 Domain Admins, 4624, 1102 log cleared | T1136.002, T1098, T1070.001 |
+| `dcsync` | Sysmon 1 mimikatz `lsadump::dcsync`, 4769 to the DC, FortiGate DCE-RPC, 4624 on the DC, 4662 replication rights (Get-Changes, Get-Changes-All, filtered set) by a user account with the same logon ID | T1003.006 |
+| `targeted_kerberoast` | Sysmon 1 PowerView, 5136 + 4738 SPN added to an admin account, 4769 RC4 (`0x17`) ticket for it, SPN removed within minutes | T1558.003, T1098 |
+| `asrep_roast` | Sysmon 1, 4738 "Don't Require Preauth" enabled (`%%2096`), Rubeus, 4768 pre-auth type 0 with RC4, flag turned back off (`%%2064`) | T1558.004, T1098 |
 | `malware_download_blocked` | FortiGate DNS, antivirus and web filter | T1189 |
 | `dynamic_dns_beacon` | Sysmon 22 + FortiGate DNS every 30 s, Suricata `ET DYN_DNS` | T1071.004, T1568 |
 | `schtasks_persistence` | 4688, 4698 + **replayed** Sysmon recording | T1053.005 |
