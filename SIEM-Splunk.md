@@ -1,9 +1,25 @@
 Either a Universal Forwarder monitors the files, or an SC4S / HEC / TCP input receives syslog.
 Install the matching add-ons so sourcetypes are parsed and CIM-mapped:
-*Fortinet FortiGate Add-On*, *Splunk Add-on for Unix and Linux*, *Splunk Add-on for Squid Proxy*,
-*Splunk Add-on for NGINX*, *Splunk Add-on for Microsoft Windows*, *Splunk Add-on for Sysmon*,
-*TA for Suricata*, and for the cloud sources *Splunk Add-on for AWS*, *Splunk Add-on for Google Cloud
-Platform*, *Splunk Add-on for Microsoft Azure* and *Splunk Add-on for Microsoft Office 365*.
+
+| Source | Add-on (Splunkbase) | Publisher |
+|---|---|---|
+| FortiGate | Fortinet FortiGate Add-On for Splunk | Fortinet |
+| Linux auth.log, audit.log | Splunk Add-on for Unix and Linux | Splunk |
+| Squid | Splunk Add-on for Squid Proxy (archived: download it and install it manually) | Splunk |
+| NGINX | Splunk Add-on for NGINX | Splunk |
+| Windows event logs | Splunk Add-on for Microsoft Windows | Splunk |
+| Sysmon | Splunk Add-on for Sysmon | Splunk |
+| Suricata | [CCX Add-on for Suricata](https://splunkbase.splunk.com/app/6994) | CyberCX (community) |
+| AWS CloudTrail | Splunk Add-on for AWS | Splunk |
+| GCP audit logs | Splunk Add-on for Google Cloud Platform | Splunk |
+| Azure Activity, Entra sign-in and audit | Splunk Add-on for Microsoft Cloud Services | Splunk |
+| Microsoft 365 | Splunk Add-on for Microsoft Office 365 | Splunk |
+
+Notes:
+- **Suricata:** no Splunk-built add-on exists. The CCX add-on expects the `suricata` sourcetype with
+  raw EVE JSON, which is what the input below sends. Its listing mentions syslog ingestion, but the
+  event body is the same JSON as in `eve.json`. Splunk's own
+  [Security Content](https://research.splunk.com/sources/64b245d4-a4d1-4865-a718-c83d3b939f2e/) uses it.
 
 ## Universal Forwarder: `inputs.conf`
 
