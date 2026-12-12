@@ -5,7 +5,7 @@
 | `linux_auditd` | `/var/log/audit/audit.log` (auditd 3.1 ENRICHED with `name_format = hostname`, so lines start with `node=<host>`; Ubuntu 24.04; execve rule for auid>=1000, sudoers/sshd_config watches, PAM/sshd/sudo/cron/systemd/shadow user records; syslog = audisp-syslog, `local6`, ident `audispd`) | admin SSH sessions with commands and sudo, cron sessions, systemd timer units, Internet SSH failures on the bastion | `linux/audit.log` | 5524 |
 | `nginx` | combined access log | public website visitors and bots | `nginx/access.log` | 5517 |
 | `windows_security` | Event XML, one per line | 4624/4672, 4634, 4768, 4769, 4776, 4688, 4625, 4648 | `windows/security.xml.log` | 5518 |
-| `windows_sysmon` | Event XML | Sysmon 1, 3, 11, 22 | `windows/sysmon.xml.log` | 5518 |
+| `windows_sysmon` | Event XML | Sysmon 1, 3, 11, 22, and registry 12 (DeleteKey/DeleteValue) and 13 (SetValue) filtered like sysmon-modular: service start types, updater Run keys and scheduled tasks, NetworkList profiles, Explorer RecentDocs | `windows/sysmon.xml.log` | 5518 |
 | `windows_powershell` | Event XML | 4104 script blocks | `windows/powershell.xml.log` | 5518 |
 | `windows_system` | Event XML | 7036 | `windows/system.xml.log` | 5518 |
 | `aws_cloudtrail` | CloudTrail record JSON, one per line | SSO users (console/CLI) in office hours, workload roles 24/7 (Lambda, EC2, CI via GitHub OIDC), STS, KMS, SSM, S3 data events, ConsoleLogin | `cloud/aws/cloudtrail.json` | 5519 |

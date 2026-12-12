@@ -33,7 +33,7 @@ sourcetype = linux_secure
 index = lab
 
 [monitor:///opt/log-generator/output/logs/linux/audit.log]
-sourcetype = linux:audit
+sourcetype = linux_audit
 index = lab
 
 [monitor:///opt/log-generator/output/logs/nginx/access.log]
