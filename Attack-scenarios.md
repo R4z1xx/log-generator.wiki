@@ -28,14 +28,39 @@ identical in the firewall, Sysmon and IDS logs, so correlation and pivots work.
 | `azure_privesc_runcommand` | Risky Entra sign-in to the Azure Portal, Owner role to a backdoor service principal, VM Run Command, storage listKeys, diagnostic settings deleted | T1098.003, T1651, T1562.008 |
 | `*_replay` | **replayed** real recordings: Kerberos spray, explicit-credential spray, encoded PowerShell, rundll32, OTRF Mimikatz | various |
 
+## Benign look-alikes
+
+Legitimate activity that matches the same detections as an attack. They are marked
+`"verdict": "benign"` in the ground truth, so an alert on one of them counts as a false positive.
+
+| Scenario | Looks like | What happens |
+|---|---|---|
+| `admin_psexec_maintenance` | `lateral_movement_psexec` | An admin runs PsExec as themselves from their own workstation, in the day, for `gpupdate`, `ipconfig /flushdns`, a spooler restart or an update scan: 5140/5145 ADMIN$ and svcctl, 7045 PSEXESVC, Sysmon 1, no 4648 |
+| `admin_spn_registration` | `targeted_kerberoast` | `setspn -S` registers the SQL Server SPNs on `svc_sql` (5136 + 4738); the SPNs stay and clients get AES tickets |
+| `entra_connect_sync` | `dcsync` | The Entra Connect `MSOL_` account pulls changes with Get-Changes / Get-Changes-All every 2 minutes |
+| `stale_credentials_lockout` | `password_spray_ntlm` | A phone keeps syncing mail with an old password: one account fails NTLM through Exchange every few minutes until 4740 |
+| `offboarding_batch` | ESCU "Windows Multiple Accounts Disabled" | End-of-month offboarding: 6 to 9 departed accounts disabled (4725 + 4738) in a few minutes |
+
+## Scheduling
+
 The generator launches a random weighted scenario every `LOGGEN_SCENARIO_MIN`–`MAX` seconds
-(default 5–15 min), with up to 3 running at once.
+(default 5–15 min), with up to 3 running at once. Each scenario's `hours` scales its weight by the
+local time of day:
+
+| `hours` | Working hours (weekdays 08–18) | 07–08 and 18–20 | Nights and weekends | Used by |
+|---|---|---|---|---|
+| `office` | 1 | 0.3 | 0.02 | user-driven attacks (phishing, MFA fatigue, consent phishing, malware on a workstation) and IT work |
+| `after_hours` | 0.2 | 0.6 | 1 | hands-on intrusions (lateral movement, credential theft, AD and cloud persistence) |
+| `any` | 1 | 1 | 1 | Internet noise (scans, brute force, password spraying, impossible travel) |
+
+`loggen scenario` / `make scenario` run a scenario at once, whatever the time.
 
 ## Ground truth
 
-Every scenario run is recorded in `output/logs/_ground_truth/scenarios.jsonl`: run id, MITRE
-techniques, start and end time, and the entities involved (victim host and IP, user, attacker IP,
-domains). Use it to check that the right alerts fired, or to score automation.
+Every scenario run is recorded in `output/logs/_ground_truth/scenarios.jsonl`: run id, verdict
+(`malicious` or `benign`, plus `twin_of` for look-alikes), MITRE techniques, start and end time,
+and the entities involved (victim host and IP, user, attacker IP, domains). Use it to check that the
+right alerts fired and that the look-alikes did not, or to score automation.
 
 ## Running one on demand
 

@@ -3,6 +3,9 @@ name: my_scenario
 description: what it simulates
 mitre: [T1110.001]
 weight: 1                         # relative chance of being picked
+hours: any                        # office (user-driven), after_hours (hands-on intrusion) or any (Internet noise)
+verdict: malicious                # or benign: legitimate activity that looks like an attack
+twin_of: lateral_movement_psexec  # benign only: the attack it resembles (optional)
 entities:                         # evaluated once per run, shared by every step
   attacker_ip: "{{ ext_ip() }}"
   victim: "{{ pick_host('workstation') }}"
